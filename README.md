@@ -81,13 +81,13 @@ THULAC（THU Lexical Analyzer for Chinese）由清华大学自然语言处理与
 * `run()` 命令行交互式分词(屏幕输入、屏幕输出)
 
 #### 1.3.命令行运行(限pip安装使用)
-直接调用
+默认对 `input.txt` 进行分词和词性标注，结果写入 `output.txt`。
 
 	python -m thulac input.txt output.txt
-	#从input.txt读入，并将分词和词性标注结果输出到ouptut.txt中
 
-	#如果只需要分词功能，可在增加参数"seg_only" 
-	python -m thulac input.txt output.txt seg_only
+只需要分词时，在输出文件名后加上 `-seg_only`。
+
+	python -m thulac input.txt output.txt -seg_only
 
 #### 1.4.fast接口
 (请[下载](https://github.com/thunlp/THULAC.so)make后将得到的libthulac.so放入models文件夹同目录下)
