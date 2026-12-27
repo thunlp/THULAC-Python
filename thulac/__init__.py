@@ -10,6 +10,7 @@ from .manage.Punctuation import Punctuation
 from .manage.SoExtention import *
 from .base.compatibility import decodeGenerator, cInputGenerator, encodeGenerator
 from functools import reduce, partial
+import io
 import itertools
 import time
 import os
@@ -184,25 +185,18 @@ class thulac:
             print(cutted)
             
     def cut_f(self, input_file, output_file):
-        input_f = open(input_file, 'r')
-        output_f = open(output_file, 'w')
-        for line in input_f:
-            cutted = self.cut(line, text = True)
-            output_f.write(cutted + "\n")
-
-        output_f.close()
-        input_f.close()
-        print("successfully cut file " + input_file + "!")
+        self.__cut_file(input_file, output_file, self.cut)
 
     def fast_cut_f(self, input_file, output_file):
-        input_f = open(input_file, 'r')
-        output_f = open(output_file, 'w')
-        
-        for line in input_f:
-            cutted = self.fast_cut(line, text = True)
-            output_f.write(cutted + "\n")
-        output_f.close()
-        input_f.close()
+        self.__cut_file(input_file, output_file, self.fast_cut)
+
+    def __cut_file(self, input_file, output_file, cut):
+        with io.open(input_file, 'r', encoding='utf-8') as source, \
+                io.open(output_file, 'w', encoding='utf-8') as target:
+            for line in source:
+                # The Python 2 segmentation API takes and returns UTF-8 bytes.
+                result = cut(encode(line), text=True)
+                target.write(decode(result) + u"\n")
         print("successfully cut file " + input_file + "!")
 
     def __cutRaw(self, oiraw, maxLength):
